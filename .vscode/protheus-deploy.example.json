@@ -1,0 +1,21 @@
+{
+  "baseBranch": "main",
+  "includesPath": "C:\\totvs\\protheus\\include",
+  "patchesOutputPath": "C:\\totvs\\patches",
+  "environments": [
+    {
+      "name": "Homologação",
+      "server": "192.168.0.100",
+      "port": 1234,
+      "environment": "HOMOLOG",
+      "user": "admin"
+    },
+    {
+      "name": "Produção",
+      "server": "192.168.0.200",
+      "port": 5000,
+      "environment": "PRODUCAO",
+      "user": "admin"
+    }
+  ]
+}

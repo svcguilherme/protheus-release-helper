@@ -1,0 +1,75 @@
+{
+  "name": "protheus-release-helper",
+  "displayName": "Protheus Release Helper",
+  "description": "Gere e aplique pacotes PTM do Protheus a partir das alterações do Git, sem escrever arquivos .ini à mão.",
+  "version": "0.2.0",
+  "publisher": "protheus-release-helper",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/protheus-release-helper.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "protheus",
+    "totvs",
+    "advpl",
+    "tlpp",
+    "ptm",
+    "patch"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "protheus-release-helper.menu",
+        "title": "Protheus: Abrir menu"
+      },
+      {
+        "command": "protheus-release-helper.createConfig",
+        "title": "Protheus: Criar ou refazer a configuração do projeto"
+      },
+      {
+        "command": "protheus-release-helper.diagnose",
+        "title": "Protheus: Diagnóstico (verificar tudo)"
+      },
+      {
+        "command": "protheus-release-helper.openGuide",
+        "title": "Protheus: Abrir guia de uso"
+      },
+      {
+        "command": "protheus-release-helper.setPassword",
+        "title": "Protheus: Configurar senha do ambiente"
+      },
+      {
+        "command": "protheus-release-helper.generatePtm",
+        "title": "Protheus: Gerar pacote PTM (via Git)"
+      },
+      {
+        "command": "protheus-release-helper.applyPtm",
+        "title": "Protheus: Validar e aplicar pacote PTM"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test tests/unit/*.test.mjs",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.6.3"
+  }
+}
