@@ -50,7 +50,19 @@ src/
   userError.ts      erro com ação sugerida para o usuário
 tests/unit/         testes unitários, sem VS Code
 docs/               guia de uso (.md), usado também pelo comando de ajuda
+docs/wiki/          páginas do wiki do GitHub (sincronizadas por tools/sincronizar-wiki.ps1)
+tools/              scripts de apoio do repositório
 ```
+
+### Atualizar o wiki
+
+O conteúdo do wiki fica em `docs/wiki/` e é enviado ao GitHub com:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\sincronizar-wiki.ps1
+```
+
+Na primeira vez, crie a página inicial pela aba **Wiki** do GitHub (o GitHub só cria o repositório do wiki depois disso). O script avisa se esse passo ainda faltar.
 
 ### Empacotar o `.vsix`
 
