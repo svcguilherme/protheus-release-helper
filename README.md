@@ -9,6 +9,8 @@ Extensão para o **VS Code** que gera e aplica pacotes `.ptm` do **ERP TOTVS Pro
 
 📘 **Guia completo passo a passo:** [docs/GUIA-DE-USO.md](docs/GUIA-DE-USO.md) (também disponível no [wiki do repositório](../../wiki)).
 
+🧸 **Como funciona, em linguagem simples** (stacks e funcionamento, para qualquer idade): [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md), com versão em PDF em [docs/COMO-FUNCIONA.pdf](docs/COMO-FUNCIONA.pdf).
+
 ---
 
 ## Requisitos
