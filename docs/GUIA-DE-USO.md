@@ -146,6 +146,42 @@ Cada item marcado como **FALTA** diz o que fazer. O Diagnóstico nunca mostra se
 
 > **Atenção:** antes de aplicar em produção, aplique e teste primeiro em homologação.
 
+### 7.1. Checklist antes de aplicar
+
+- [ ] O `.ptm` veio do gerador desta extensão ou de quem o gerou, e você conhece o nome do pacote.
+- [ ] O ambiente escolhido é o certo (confira o nome antes de confirmar).
+- [ ] O pacote já foi aplicado e testado em homologação, quando o destino for produção.
+- [ ] Você anotou o SHA-256 do arquivo (veja o comando abaixo) para comparar depois.
+
+Para calcular o SHA-256 no Windows, abra o PowerShell na pasta do pacote e rode:
+
+```powershell
+Get-FileHash .\chamado_1234_ajuste_fiscal.ptm -Algorithm SHA256
+```
+
+### 7.2. Controle das atualizações de patch
+
+Cada ambiente deve ter um registro dos patches aplicados. Sem esse registro, ninguém sabe qual pacote está no ar nem se um patch já foi aplicado.
+
+Guarde, por ambiente, uma linha por aplicação com:
+
+| Campo | Exemplo |
+|---|---|
+| Nome do patch | `chamado_1234_ajuste_fiscal` |
+| Data e hora (Brasília) | `10/12/2026 21:40` |
+| SHA-256 do `.ptm` | `3f9a...` (64 caracteres) |
+| Ambiente | `homologacao` |
+| Resultado | `ok` ou `falha`, com a causa |
+| Responsável | nome de quem aplicou |
+
+Regras para manter o controle:
+
+- **Antes de reaplicar** um patch que já está na lista, confirme o motivo. Reaplicar sem necessidade pode sobrescrever ajustes feitos depois.
+- **Compare o SHA-256** do arquivo com o da lista. Se for diferente, é outro pacote, mesmo com o mesmo nome.
+- **Nunca apague linhas.** Se um patch foi retirado, registre a retirada como nova linha.
+
+> **Situação atual:** a extensão ainda não grava esse registro sozinha. Até a versão com registro automático, mantenha a lista manualmente, por exemplo numa planilha na pasta do projeto ou no controle de chamados da equipe.
+
 ---
 
 ## 8. Mensagens de erro e o que fazer
@@ -179,4 +215,6 @@ Em qualquer erro, o botão **Ver detalhes** abre o painel **Output** com o que o
 - Caracteres fora do Windows-1252 (por exemplo, emojis) viram `?` no `.ini`. Use nomes de pacote e caminhos com letras comuns.
 - A extensão depende do caminho interno da extensão TOTVS (`node_modules/@totvs/tds-ls/bin`). Se a TOTVS mudar essa estrutura, o Diagnóstico acusa.
 - A lista de fontes vem do `git diff` contra a branch base, incluindo alterações ainda não commitadas. Arquivos novos sem `git add` não aparecem.
+- A extensão ainda não mantém o registro automático de patches aplicados por ambiente (seção 7.2). O registro é manual até essa função ser implementada.
+- A geração e a aplicação reais dependem de um ambiente TOTVS com a extensão oficial e um AppServer acessível. Esta documentação descreve o processo; não foi verificada contra um AppServer nesta versão.
 - Esta versão foi testada com as regras de conversão e configuração em testes automatizados. A execução real contra um AppServer depende do ambiente de cada equipe.
